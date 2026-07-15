@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel Navbar (Self-contained)</title>
+
+<style>
+:root{
+  --bg:#000;
+  --dark:#2c2c2c;
+  --light:#bfbfbf;
+  --cream:#d9d2c7;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  font-family:sans-serif;
+}
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:20px;
+}
+.navbar{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  padding:14px 0;
+  background:#000;
+}
+.nav{
+  display:flex;
+  justify-content:space-around;
+}
+.nav-item{
+  width:64px;
+  height:64px;
+  background:var(--dark);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.nav-item.active{
+  background:var(--cream);
+}
+.nav-item img{
+  width:28px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.nav-item.active img{
+  filter: brightness(0);
+}
+.nav-item:active{ transform: scale(0.92); }
+</style>
+</head>
+
+<body>
+
+<div class="main" id="content">HOME</div>
+
+<div class="navbar">
+  <div class="nav">
+
+    <div class="nav-item active" data-name="Home">
+      <!-- icono 1 -->
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAK0lEQVR4AWP4//8/Azbw////PwMDA8O/f/8YGBiYgYGB4T8GBgYGhgYGAAAjLwM2hZsP0QAAAABJRU5ErkJggg==" />
+    </div>
+
+    <div class="nav-item" data-name="Notes">
+      <!-- icono 2 -->
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAK0lEQVR4AWP4//8/Azbw////PwMDA8O/f/8YGBiYgYGB4T8GBgYGhgYGAAAjLwM2hZsP0QAAAABJRU5ErkJggg==" />
+    </div>
+
+    <div class="nav-item" data-name="Add">
+      <!-- icono 3 -->
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAK0lEQVR4AWP4//8/Azbw////PwMDA8O/f/8YGBiYgYGB4T8GBgYGhgYGAAAjLwM2hZsP0QAAAABJRU5ErkJggg==" />
+    </div>
+
+    <div class="nav-item" data-name="Phone">
+      <!-- icono 4 -->
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAAK0lEQVR4AWP4//8/Azbw////PwMDA8O/f/8YGBiYgYGB4T8GBgYGhgYGAAAjLwM2hZsP0QAAAABJRU5ErkJggg==" />
+    </div>
+
+  </div>
+</div>
+
+<script>
+const items = document.querySelectorAll('.nav-item');
+const content = document.getElementById('content');
+
+items.forEach(item=>{
+  item.addEventListener('click',()=>{
+    items.forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+    content.textContent = item.dataset.name.toUpperCase();
+  });
+});
+</script>
+
+</body>
+</html>
